@@ -165,7 +165,7 @@ class Entra
 
         /** @var class-string<AuthenticatesWithEntra> $userModel */
         $userModel = config('entra.models.user');
-        $user = $userModel::findOrCreateByAzureId($entraUser->id);
+        $user = $userModel::findOrCreateByEntraUser($entraUser);
 
         Auth::login($user);
     }
