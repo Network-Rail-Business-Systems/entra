@@ -137,4 +137,4 @@ Add the `AssertsEntra` trait to your testing class to use the following methods:
 1. Change any uses of the `AuthenticatesWithEntra` interface to match the new signature
    * Rename `findOrCreateByAzureId` to `findOrCreateByEntraUser`
    * Replace the `string $azureId` parameter with `EntraUser $entraUser`
-   * You may use `$entraUser->azure_id` to preserve any existing functionality 
+   * You may use `$entraUser->id` to preserve any existing functionality 
