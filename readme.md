@@ -129,3 +129,12 @@ Add the `AssertsEntra` trait to your testing class to use the following methods:
 | entraShouldReturnEmpty |                            | void             | Causes all Entra endpoints to return an empty result set         |
 | entraFakeUser          | bool $model                | EntraUser, array | Create a mock EntraUser model or dataset                         |
 | entraUsersResponse     | int $count, bool $nextLink | array            | Create a mock EntraList filled with EntraUsers                   |
+
+## Upgrading
+
+### Entra 3.x from 2.x
+
+1. Change any uses of the `AuthenticatesWithEntra` interface to match the new signature
+   * Rename `findOrCreateByAzureId` to `findOrCreateByEntraUser`
+   * Replace the `string $azureId` parameter with `EntraUser $entraUser`
+   * You may use `$entraUser->azure_id` to preserve any existing functionality 
