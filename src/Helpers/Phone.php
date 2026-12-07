@@ -12,13 +12,8 @@ class Phone
             return null;
         }
 
-        $number = Str::of($number)->numbers();
-
-        if ($number->isEmpty() === true) {
-            return null;
-        }
-
-        $number = $number
+        $number = Str::of($number)
+            ->numbers()
             ->replaceStart('44', '0')
             ->replaceStart('00', '0');
 
