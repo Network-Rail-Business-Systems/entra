@@ -4,6 +4,7 @@ namespace NetworkRailBusinessSystems\Entra\Models;
 
 use Illuminate\Contracts\Support\Arrayable;
 use NetworkRailBusinessSystems\Entra\Entra;
+use NetworkRailBusinessSystems\Entra\Helpers\Phone;
 
 class EntraUser implements Arrayable
 {
@@ -24,7 +25,12 @@ class EntraUser implements Arrayable
         string $mobilePhone = '',
     ) {
         $this->mail = strtolower($mail);
-        $this->phone = $businessPhones[0] ?? $mobilePhone;
+
+        $businessPhone = $businessPhones[0] ?? null;
+
+        $this->phone = Phone::parse($mobilePhone)
+            ?? Phone::parse($businessPhone)
+            ?? '';
     }
 
     public static function make(array $details): EntraUser
